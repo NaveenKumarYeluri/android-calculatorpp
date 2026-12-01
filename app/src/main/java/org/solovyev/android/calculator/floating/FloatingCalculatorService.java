@@ -100,6 +100,13 @@ public class FloatingCalculatorService extends Service implements FloatingViewLi
         if (view != null) {
             return;
         }
+        if (!FloatingCalculatorView.isOverlayPermissionGranted(this)) {
+            final Intent intent = new Intent(this, FloatingCalculatorActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            stopSelf();
+            return;
+        }
         final WindowManager wm = ((WindowManager) this.getSystemService(Context.WINDOW_SERVICE));
         final DisplayMetrics dm = getResources().getDisplayMetrics();
         final android.view.Display dd = wm.getDefaultDisplay();

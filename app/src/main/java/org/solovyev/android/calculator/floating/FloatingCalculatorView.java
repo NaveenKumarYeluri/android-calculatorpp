@@ -32,6 +32,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.provider.Settings;
 import androidx.annotation.NonNull;
 import android.util.DisplayMetrics;
 import android.view.ContextThemeWrapper;
@@ -304,6 +305,9 @@ public class FloatingCalculatorView {
     }
 
     public static boolean isOverlayPermissionGranted(@NonNull Context context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(context)) {
+            return false;
+        }
         try {
             final Context application = context.getApplicationContext();
             final WindowManager wm =
