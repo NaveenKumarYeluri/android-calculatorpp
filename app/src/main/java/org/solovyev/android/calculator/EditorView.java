@@ -90,8 +90,8 @@ public class EditorView extends EditTextCompat {
         Check.isMainThread();
         // we don't want to be notified about changes we make ourselves
         editorChange = true;
-        if (App.getTheme().light && App.isFloatingCalculator(getContext())) {
-            // don't need formatting
+        if (App.isFloatingCalculator(getContext()) && App.getTheme().light != App.getThemeFor(getContext()).light) {
+            // don't apply incompatible theme spans from main app editor
             setText(state.getTextString());
         } else {
             setText(state.text, BufferType.EDITABLE);

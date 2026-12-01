@@ -63,7 +63,7 @@
         <item name="android:inputType">text|textNoSuggestions</item>
         <item name="android:gravity">center_vertical|left</item>
         <item name="android:scrollbars">horizontal</item>
-        <item name="android:textColor">@color/cpp_text</item>
+        <item name="android:textColor">?attr/cpp_text_color</item>
     </style>
 
     <style name="CppText.Editor">
@@ -106,7 +106,7 @@
 
     <style name="CppText.Display.Onscreen" parent="CppText.Display">
         <item name="android:textSize">@dimen/cpp_onscreen_display_text_size</item>
-        <item name="android:textColor">@color/cpp_text</item>
+        <item name="android:textColor">?attr/cpp_text_color</item>
     </style>
 
     <style name="CppText.Display.Onscreen.Light" parent="CppText.Display.Onscreen">

@@ -98,7 +98,11 @@ public final class App {
             final SharedPreferences p = preferences;
             final Preferences.SimpleTheme onscreenTheme = Preferences.Onscreen.getTheme(p);
             final Preferences.Gui.Theme appTheme = Preferences.Gui.getTheme(p);
-            return onscreenTheme.resolveThemeFor(appTheme).getAppTheme();
+            if (onscreenTheme == Preferences.SimpleTheme.default_theme) {
+                return appTheme;
+            }
+            final Preferences.Gui.Theme resolved = onscreenTheme.resolveThemeFor(appTheme).getAppTheme();
+            return resolved != null ? resolved : appTheme;
         } else {
             return App.getTheme();
         }
@@ -106,8 +110,11 @@ public final class App {
 
     @NonNull
     private static Context unwrap(@NonNull Context context) {
-        if (context instanceof ContextThemeWrapper) {
-            return unwrap(((ContextThemeWrapper) context).getBaseContext());
+        if (context instanceof android.content.ContextWrapper && !(context instanceof FloatingCalculatorService)) {
+            final Context base = ((android.content.ContextWrapper) context).getBaseContext();
+            if (base != null && base != context) {
+                return unwrap(base);
+            }
         }
         return context;
     }

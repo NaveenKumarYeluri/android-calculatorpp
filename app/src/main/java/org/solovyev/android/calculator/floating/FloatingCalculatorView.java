@@ -34,8 +34,9 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.provider.Settings;
 import androidx.annotation.NonNull;
+import androidx.appcompat.view.ContextThemeWrapper;
+import androidx.core.content.ContextCompat;
 import android.util.DisplayMetrics;
-import android.view.ContextThemeWrapper;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -43,6 +44,9 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.ImageView;
 
+import com.google.android.material.color.DynamicColors;
+
+import org.solovyev.android.calculator.App;
 import org.solovyev.android.calculator.AppModule;
 import org.solovyev.android.calculator.BaseActivity;
 import org.solovyev.android.calculator.Clipboard;
@@ -291,9 +295,15 @@ public class FloatingCalculatorView {
         final Preferences.Gui.Theme appTheme =
                 Preferences.Gui.theme.getPreferenceNoError(preferences);
         final Preferences.SimpleTheme resolvedTheme = theme.resolveThemeFor(appTheme);
-        final Preferences.Gui.Theme targetTheme = resolvedTheme.getAppTheme() != null ? resolvedTheme.getAppTheme() : appTheme;
+        final Preferences.Gui.Theme targetTheme = (theme == Preferences.SimpleTheme.default_theme)
+                ? appTheme
+                : (resolvedTheme.getAppTheme() != null ? resolvedTheme.getAppTheme() : appTheme);
         final int themeResId = targetTheme != null ? targetTheme.theme : (resolvedTheme.light ? R.style.Cpp_Theme_Light : R.style.Cpp_Theme);
-        this.context = new ContextThemeWrapper(context, themeResId);
+        Context themedContext = new ContextThemeWrapper(context, themeResId);
+        if (targetTheme == Preferences.Gui.Theme.material_dynamic) {
+            themedContext = DynamicColors.wrapContextIfAvailable(themedContext);
+        }
+        this.context = themedContext;
         this.root = View.inflate(this.context, theme.getOnscreenLayout(appTheme), null);
         BaseActivity.fixFonts(this.root, typeface);
         final State persistedState = State.fromPrefs(myPreferences);
@@ -396,7 +406,9 @@ public class FloatingCalculatorView {
 
         header = root.findViewById(R.id.onscreen_header);
         headerTitle = (ImageView) header.findViewById(R.id.onscreen_title);
-        headerTitleDrawable = headerTitle.getDrawable();
+        final Preferences.Gui.Theme activeTheme = App.getThemeFor(this.context);
+        headerTitleDrawable = ContextCompat.getDrawable(this.context,
+                activeTheme.light ? R.drawable.cpp_onscreen_header_logo_light : R.drawable.cpp_onscreen_header_logo);
         headerTitle.setImageDrawable(null);
         content = root.findViewById(R.id.onscreen_content);
 

@@ -151,10 +151,10 @@ public final class Preferences {
 
         default_theme(0, 0, null),
         metro_blue_theme(R.layout.onscreen_layout, R.layout.widget_layout, Gui.Theme.metro_blue_theme),
-        material_theme(R.layout.onscreen_layout_material, R.layout.widget_layout_material, Gui.Theme.material_theme),
-        material_grey_theme(R.layout.onscreen_layout_material_grey, R.layout.widget_layout_material_grey, Gui.Theme.material_grey_theme),
-        material_black_theme(R.layout.onscreen_layout_material_true_black, R.layout.widget_layout_material_true_black, Gui.Theme.material_black_theme),
-        material_light_theme(R.layout.onscreen_layout_material_light, R.layout.widget_layout_material_light, Gui.Theme.material_light_theme, true);
+        material_theme(R.layout.onscreen_layout_themed, R.layout.widget_layout_material, Gui.Theme.material_theme),
+        material_grey_theme(R.layout.onscreen_layout_themed, R.layout.widget_layout_material_grey, Gui.Theme.material_grey_theme),
+        material_black_theme(R.layout.onscreen_layout_themed, R.layout.widget_layout_material_true_black, Gui.Theme.material_black_theme),
+        material_light_theme(R.layout.onscreen_layout_themed, R.layout.widget_layout_material_light, Gui.Theme.material_light_theme, true);
 
         @LayoutRes
         private final int onscreenLayout;
@@ -205,6 +205,9 @@ public final class Preferences {
         @Nonnull
         private SimpleTheme lookUpThemeFor(@Nonnull Gui.Theme appTheme) {
             Check.isTrue(this == default_theme);
+            if (appTheme == Gui.Theme.metro_blue_theme) {
+                return metro_blue_theme;
+            }
             if (appTheme.light) {
                 return material_light_theme;
             }
