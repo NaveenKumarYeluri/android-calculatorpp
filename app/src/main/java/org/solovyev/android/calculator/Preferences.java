@@ -415,9 +415,15 @@ public final class Preferences {
             public int getScrimColorFor(@Nonnull Context context) {
                 final int themeId = getThemeFor(context);
                 final ContextThemeWrapper themeContext = new ContextThemeWrapper(context, themeId);
-                final TypedArray a = themeContext.obtainStyledAttributes(themeId, new int[]{android.R.attr.background});
-                final int color = a.getColor(0, Color.BLACK);
-                a.recycle();
+                final TypedArray a = themeContext.obtainStyledAttributes(themeId, new int[]{android.R.attr.windowBackground});
+                final int fallback = light ? Color.WHITE : Color.BLACK;
+                int color = fallback;
+                try {
+                    color = a.getColor(0, fallback);
+                } catch (RuntimeException ignored) {
+                } finally {
+                    a.recycle();
+                }
                 return color;
             }
 

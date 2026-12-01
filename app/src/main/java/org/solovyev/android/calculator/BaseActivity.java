@@ -8,6 +8,7 @@ import static org.solovyev.android.calculator.Preferences.Gui.keepScreenOn;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
@@ -256,11 +257,19 @@ public abstract class BaseActivity extends AppCompatActivity implements SharedPr
         theme = Preferences.Gui.getTheme(preferences);
         setTheme(theme.getThemeFor(this));
 
-        final int bgRes = theme.light ? R.color.cpp_bg_light : (theme.isAmoled() ? R.color.amoled_black : R.color.cpp_editor_bg);
+        final int bgRes = theme.light ? R.color.cpp_bg_light
+                : (theme.isAmoled() ? R.color.amoled_black
+                : (theme == Preferences.Gui.Theme.material_grey_theme ? R.color.grey_theme_editor_bg : R.color.cpp_editor_bg));
         getWindow().setBackgroundDrawableResource(bgRes);
 
-        final int scrimColor = theme.getScrimColorFor(this);
-        EdgeToEdge.enable(this, theme.light ? SystemBarStyle.light(scrimColor, scrimColor) : SystemBarStyle.dark(scrimColor));
+        final int darkFallbackScrim = EdgeToEdge.getDefaultDarkScrim();
+        final SystemBarStyle statusBarStyle = theme.light
+                ? SystemBarStyle.light(Color.TRANSPARENT, darkFallbackScrim)
+                : SystemBarStyle.dark(Color.TRANSPARENT);
+        final SystemBarStyle navigationBarStyle = theme.light
+                ? SystemBarStyle.light(Color.TRANSPARENT, darkFallbackScrim)
+                : SystemBarStyle.dark(Color.TRANSPARENT);
+        EdgeToEdge.enable(this, statusBarStyle, navigationBarStyle);
 
         mode = Preferences.Gui.getMode(preferences);
         language = languages.getCurrent();
