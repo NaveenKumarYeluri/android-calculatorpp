@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag name for release (e.g. v3.0.1)'
+        description: 'Tag name for release (e.g. v3.0.2)'
         required: false
-        default: 'v3.0.1'
+        default: 'v3.0.2'
 
 permissions:
   contents: write
@@ -69,14 +69,15 @@ jobs:
           body: |
             ## Calculator++ ${{ github.event.inputs.tag_name || github.ref_name }} (Modernized & Privacy Edition)
 
-            A major modernization release updating Calculator++ to Android 15 (API 35) with a privacy-first, zero-permission architecture, default White Amber theme, default Indian numbering format with comma separator (`10,00,000`), memory functions, digital storage conversions, and floating calculator enhancements.
+            A major modernization release updating Calculator++ to Android 15 (API 35) with a privacy-first, zero-permission architecture, default Shweta • Kesari theme, default Indian numbering format with comma separator (`10,00,000`), memory functions, digital storage conversions, and floating calculator enhancements.
 
             ### 🌟 Key Highlights & Changes
-            - **Default White Amber Theme**: Clean, warm, high-contrast light theme with rich amber accents and matching Android 12+ splash screen.
+            - **Android 9 & Window Mode Fixes**: Fixed overlay permission detection (`Settings.canDrawOverlays`) on Android 9/OEM devices, resolved the black status bar on Android 9 and older API levels, and aligned the Floating Window theme, accents, and backgrounds with the selected app theme across all Android versions.
+            - **Indian Theme Names**: Renamed all app, floating window, and widget themes using Indian names (`Prakriti`, `Shweta`, `Nisha`, `Kajal`, `Megh`, `Kesari`, `Mayur`, `Neel`, `Panna`, `Jamuni`, `Kumkum`, `Gulabi`, `Firoza`), with `Shweta • Kesari` as the default theme.
             - **Default Indian Numbering with Comma Separator**: Formats numbers automatically in Lakhs and Crores using comma grouping (`10,00,000`), with instant toggle to international formats.
             - **100% Offline & Absolute Privacy**: Removed all internet and network state permissions. Completely purged Google Mobile Ads, Firebase Analytics/Crashlytics, and Google Play Billing dependencies.
             - **Target Android 15 (API 35)**: Updated SDK targets, edge-to-edge window insets handling, and Android 14/15 overlay window permissions.
-            - **Material 3 UI & Rich Theming**: Added Material You (Monet dynamic colors for Android 12+), AMOLED True Black theme, Slate Grey theme, and 7 vibrant accent colorways (Amber, Teal, Blue, Green, Purple, Red, Pink).
+            - **Material 3 UI & Rich Theming**: Added `Prakriti` dynamic system colors (Android 12+), `Kajal` pure black themes, `Megh` slate grey theme, and vibrant Indian accent palettes.
             - **Memory Calculator Functions**: Added dedicated `MC`, `MR`, `M+`, `M-`, and `MS` operations with real-time on-display indicator.
             - **Digital Storage Converter**: Unit converter now supports bits, bytes, KB, MB, GB, TB, PB, KiB, MiB, GiB, TiB, and PiB alongside base conversions (HEX, DEC, OCT, BIN).
             - **Floating Calculator Quick Settings Tile**: Direct access tile in Android Quick Settings shade to launch the floating calculator instantly.
