@@ -19,6 +19,7 @@ import javax.annotation.Nonnull;
 
 import dagger.Lazy;
 import jscl.JsclMathEngine;
+import jscl.NumberingSystem;
 
 public class Tests {
 
