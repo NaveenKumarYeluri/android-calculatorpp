@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.rule.ActivityTestRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import android.test.suitebuilder.annotation.LargeTest;
+import androidx.test.filters.LargeTest;
 import android.text.TextUtils;
 
 import org.hamcrest.Matchers;
@@ -47,12 +47,12 @@ public class BasePlotTest {
     }
 
     protected final void openFunctionEditor() {
-        onView(withId(R.id.plot_view_frame)).perform(ViewActions.click());
+        onView(withId(org.solovyev.android.plotter.R.id.plot_view_frame)).perform(ViewActions.click());
         onView(withId(R.id.plot_add_function)).perform(click());
     }
 
     protected final void openFunctionsList() {
-        onView(withId(R.id.plot_view_frame)).perform(ViewActions.click());
+        onView(withId(org.solovyev.android.plotter.R.id.plot_view_frame)).perform(ViewActions.click());
         onView(withId(R.id.plot_functions)).perform(click());
     }
 }
