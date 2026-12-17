@@ -312,9 +312,12 @@ public enum MathType {
             }
 
             if (mathType == MathType.grouping_separator) {
-                if (i + 1 < text.length() &&
+                if (i + 1 < text.length() && i - 1 >= 0 &&
                         MathType.digit.getTokens().contains(text.substring(i + 1, i + 2)) &&
-                        i - 1 >= 0 && MathType.digit.getTokens().contains(text.substring(i - 1, i))) {
+                        MathType.digit.getTokens().contains(text.substring(i - 1, i))) {
+                    if (",".equals(s) && !isValidCommaGrouping(text, i)) {
+                        continue;
+                    }
                     return result.set(mathType, s);
                 }
                 continue;
@@ -397,6 +400,26 @@ public enum MathType {
 
     public static boolean isCloseGroupSymbol(char c) {
         return c == ')' || c == ']' || c == '}';
+    }
+
+    private static boolean isValidCommaGrouping(@Nonnull String text, int commaIndex) {
+        if (!isDecimalDigit(text.charAt(commaIndex - 1))) {
+            return false;
+        }
+        int digitCount = 0;
+        int j = commaIndex + 1;
+        while (j < text.length() && isDecimalDigit(text.charAt(j))) {
+            digitCount++;
+            j++;
+        }
+        if (digitCount == 3) {
+            return true;
+        }
+        return digitCount == 2 && j < text.length() && text.charAt(j) == ',';
+    }
+
+    private static boolean isDecimalDigit(char c) {
+        return c >= '0' && c <= '9';
     }
 
     public enum MathGroupType {

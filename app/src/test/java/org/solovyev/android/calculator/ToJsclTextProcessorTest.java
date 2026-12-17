@@ -151,4 +151,28 @@ public class ToJsclTextProcessorTest {
     public void testPercents() throws Exception {
         assertEquals("100+100%*100", preprocessor.process("100+100%100").toString());
     }
+
+    @Test
+    public void testCommaGroupingAndFunctionArguments() throws Exception {
+        final JsclMathEngine mathEngine = JsclMathEngine.getInstance();
+        final char prevSep = mathEngine.getGroupingSeparator();
+        final jscl.NumberingSystem prevSys = mathEngine.getNumberingSystem();
+        try {
+            mathEngine.setGroupingSeparator(',');
+            mathEngine.setNumberingSystem(jscl.NumberingSystem.indian);
+            assertEquals("log(1,10)", preprocessor.process("log(1, 10)").toString());
+            assertEquals("log(1,10)", preprocessor.process("log(1,10)").toString());
+            assertEquals("eq(0,1)", preprocessor.process("eq(0, 1)").toString());
+            assertEquals("eq(0,1)", preprocessor.process("eq(0,1)").toString());
+            assertEquals("log(1,1000)", preprocessor.process("log(1, 1000)").toString());
+            assertEquals("eq(1000,1000)", preprocessor.process("eq(1,000, 1,000)").toString());
+            assertEquals("100000+200000", preprocessor.process("1,00,000 + 2,00,000").toString());
+            assertEquals("eq(100000,200000)", preprocessor.process("eq(1,00,000, 2,00,000)").toString());
+            assertEquals("12345678.9", preprocessor.process("1,23,45,678.9").toString());
+            assertEquals("1000000", preprocessor.process("1,000,000").toString());
+        } finally {
+            mathEngine.setGroupingSeparator(prevSep);
+            mathEngine.setNumberingSystem(prevSys);
+        }
+    }
 }

@@ -57,7 +57,14 @@ public class ToJsclTextProcessor implements TextProcessor<PreparedExpression, St
         final StringBuilder res = new StringBuilder(s.length());
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            if (Character.isWhitespace(c)) continue;
+            if (Character.isWhitespace(c)) {
+                // Keep a single space right after ',' so MathType keeps function argument commas
+                // distinct from digit grouping separators (e.g. "log(1, 1000)", "eq(1,000, 2,000)").
+                if (res.length() > 0 && res.charAt(res.length() - 1) == ',') {
+                    res.append(' ');
+                }
+                continue;
+            }
             res.append(c);
         }
         return res.toString();
