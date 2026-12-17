@@ -17,6 +17,7 @@ import javax.annotation.Nullable;
 import jscl.AngleUnit;
 import jscl.JsclMathEngine;
 import jscl.MathEngine;
+import jscl.NumberingSystem;
 import jscl.NumeralBase;
 import jscl.math.function.Constant;
 import jscl.math.function.ExtendedConstant;
@@ -791,8 +792,10 @@ public class ExpressionTest {
     @Test
     public void testFormat() throws Exception {
         final JsclMathEngine me = JsclMathEngine.getInstance();
+        final NumberingSystem prevNumberingSystem = me.getNumberingSystem();
         try {
             me.setGroupingSeparator(' ');
+            me.setNumberingSystem(NumberingSystem.international);
             assertEquals("123 456.7891011", Expression.valueOf("123456.7891011").numeric().toString());
             assertEquals("123 456.7891011", Expression.valueOf("123456.7891011").simplify().toString());
             assertEquals("123 456.7891011123", Expression.valueOf("123456.7891011123123123123123").simplify().toString());
@@ -833,6 +836,7 @@ public class ExpressionTest {
 
         } finally {
             me.setGroupingSeparator(NumberFormatter.NO_GROUPING);
+            me.setNumberingSystem(prevNumberingSystem);
             me.setNotation(Real.NumberFormat.FSE_NONE);
             me.setPrecision(NumberFormatter.MAX_PRECISION);
         }
