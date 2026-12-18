@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag name for release (e.g. v3.0.2)'
+        description: 'Tag name for release (e.g. v3.0.3)'
         required: false
-        default: 'v3.0.2'
+        default: 'v3.0.3'
 
 permissions:
   contents: write
@@ -72,6 +72,8 @@ jobs:
             A major modernization release updating Calculator++ to Android 15 (API 35) with a privacy-first, zero-permission architecture, default Shweta • Kesari theme, default Indian numbering format with comma separator (`10,00,000`), memory functions, digital storage conversions, and floating calculator enhancements.
 
             ### 🌟 Key Highlights & Changes
+            - **Dependency & Tooling Upgrades**: Updated Gradle (`8.14.9`), AGP (`8.13.2`), Kotlin (`2.3.21`), Foojay (`1.0.0`), `compileSdk` (`36`), AndroidX/Material (`viewpager:1.1.0`, `activity:1.11.0`, `material:1.13.0`, `annotation:1.11.0`), Guava (`33.8.0-android`), JSR-305 (`3.0.2`), Xerces (`2.12.2`), Dagger (`2.61`), test libraries (including Robolectric `4.18.1` and Espresso `3.7.0`), and translations dependencies.
+            - **Function Argument Comma Fix**: Fixed multi-argument functions (e.g., `log(1, 10)`, `eq(0, 1)`) dropping commas when the comma grouping separator is enabled, and restored full unit test coverage (`72/72` in `jscl`, `69/69` in `app`).
             - **Android 9 & Window Mode Fixes**: Fixed overlay permission detection (`Settings.canDrawOverlays`) on Android 9/OEM devices, resolved the black status bar on Android 9 and older API levels, and aligned the Floating Window theme, accents, and backgrounds with the selected app theme across all Android versions.
             - **Indian Theme Names**: Renamed all app, floating window, and widget themes using Indian names (`Prakriti`, `Shweta`, `Nisha`, `Kajal`, `Megh`, `Kesari`, `Mayur`, `Neel`, `Panna`, `Jamuni`, `Kumkum`, `Gulabi`, `Firoza`), with `Shweta • Kesari` as the default theme.
             - **Default Indian Numbering with Comma Separator**: Formats numbers automatically in Lakhs and Crores using comma grouping (`10,00,000`), with instant toggle to international formats.

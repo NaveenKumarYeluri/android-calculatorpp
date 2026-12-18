@@ -31,8 +31,8 @@ android {
         applicationId "com.naveenkumar.calculatorpp"
         minSdkVersion versions.sdk.min
         targetSdkVersion versions.sdk.target
-        versionCode 166
-        versionName '3.0.2'
+        versionCode 167
+        versionName '3.0.3'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     buildFeatures {
